@@ -1,0 +1,44 @@
+/* 可调整大小的容器 */
+.react-resizable {
+	position: relative;
+}
+
+/* 拖拽手柄区域 */
+.react-resizable-handle {
+	position: absolute;
+	right: -5px;
+	bottom: 0;
+	z-index: 1;
+	width: 10px;
+	height: 100%;
+	cursor: col-resize;
+	/* 增加可点击区域，提升用户体验 */
+	user-select: none;
+}
+
+/* 拖拽手柄悬停效果 */
+.react-resizable-handle:hover {
+	background-color: rgba(51, 112, 255, 0.1);
+}
+
+/* 拖拽指示线 */
+.resize-indicator-line {
+	position: absolute;
+	top: 0;
+	/* 延伸到表格底部 */
+	bottom: -9999px;
+	width: 2px;
+	background-color: #3370ff;
+	z-index: 999;
+	/* 禁止鼠标事件，避免干扰拖拽 */
+	pointer-events: none;
+	/* 向左偏移 1px，让指示线居中对齐边框 */
+	transform: translateX(-1px);
+}
+
+/* 拖拽时的全局样式：锁定鼠标样式为 col-resize */
+body.resizing-column,
+body.resizing-column * {
+	cursor: col-resize !important;
+	user-select: none !important;
+}

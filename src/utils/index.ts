@@ -1,0 +1,1 @@
+export { getTableWidth } from './getTableWidth';
